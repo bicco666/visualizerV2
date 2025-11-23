@@ -1,0 +1,117 @@
+{
+  "presets": [
+    {
+      "name": "dmt_kaleidoscope",
+      "display_name": "DMT Kaleidoscope",
+      "shader_file": "shaders/dmt_kaleidoscope.frag",
+      "python_class": "presets.dmt_kaleidoscope:Preset",
+      "description": "Psychedelic kaleidoscope with fractal feedback, neon colors, and audio-reactive distortion. Features swirling patterns that respond to bass frequencies, creating a hypnotic visual experience with 8-way symmetry and organic morphing effects. The shader uses recursive fractal calculations combined with kaleidoscopic mirroring to generate infinite, ever-changing patterns that pulse and warp in sync with the music's rhythm."
+    },
+    {
+      "name": "fractal",
+      "display_name": "Fractal Explorer",
+      "shader_file": "shaders/fractal.frag",
+      "description": "Calm fractal voyage with 8-way kaleidoscope, slow bass-driven zoom, and gentle glow. Colors drift softly; motion is smooth and non-hectic."
+    },
+    {
+      "name": "geometric_shapes",
+      "display_name": "Geometric Shapes",
+      "shader_file": "shaders/geometric_shapes.frag",
+      "description": "Minimal geometric play with circles/squares/triangles and a calm waveform bar overlay; bass sets size, mids/treble are softened for smooth motion."
+    },
+    {
+      "name": "particle",
+      "display_name": "Particle Swarm",
+      "shader_file": "shaders/particle.frag",
+      "description": "Soft particle field with gentle drift; bass nudges flow intensity, mids/treble add mild shimmer—kept relaxed and non-chaotic."
+    },
+    {
+      "name": "text",
+      "display_name": "Text Morph",
+      "shader_file": "shaders/text.frag",
+      "description": "Neon ribbon typography morph: bass thickens, mid twists gently, treble adds rare sparkles. Smooth gradients, no harsh motion."
+    },
+    {
+      "name": "waveform",
+      "display_name": "Audio Waveform",
+      "shader_file": "shaders/waveform.frag",
+      "description": "Clean waveform ribbon with subtle spectral coloring; bass lifts amplitude, mid/treble tint the gradient softly."
+    },
+    {
+      "name": "water",
+      "display_name": "Water Drift",
+      "shader_file": "shaders/water.frag",
+      "description": "Glassy water ripples in deep cyan/teal; bass swells the surface, treble adds faint sparkles. Smooth currents, soft caustics."
+    },
+    {
+      "name": "tree",
+      "display_name": "Tree of Life",
+      "shader_file": "shaders/tree.frag",
+      "background_tex": "pictures/wald.png",
+      "description": "HD forest backdrop (wald.png) with a calm foreground tree; bass-brightened wave motifs float over the background, minimal mid/treble shimmer."
+    },
+    {
+      "name": "snow",
+      "display_name": "Snowfall",
+      "shader_file": "shaders/snow.frag",
+      "description": "Layered snowfall with wind drift. Bass puffs gusts, mid adds depth fog, treble twinkles icy highlights."
+    },
+    {
+      "name": "sun",
+      "display_name": "Solar Bloom",
+      "shader_file": "shaders/sun.frag",
+      "description": "Calm solar bloom: slow warm sunburst, gentle bass expansion, slight mid twist, rare tiny treble sparkles."
+    },
+    {
+      "name": "clouds",
+      "display_name": "Cloud Waves",
+      "shader_file": "shaders/clouds.frag",
+      "description": "Cyberpunk cloudscape with neon gradients and slow parallax; bass softly lifts, mid mildly warps, treble adds gentle electric rims."
+    },
+    {
+      "name": "cyber_grid",
+      "display_name": "Cyber Grid",
+      "shader_file": "shaders/cyber_grid.frag",
+      "description": "Neon circuit lattice with bass-lit scanlines, mild mid warps, rare treble sparks; kept smooth and readable."
+    },
+    {
+      "name": "holo_tunnel",
+      "display_name": "Holo Tunnel",
+      "shader_file": "shaders/holo_tunnel.frag",
+      "description": "8-way holographic tunnel with slow bass zoom, gentle mid twist, and occasional treble glints; minimal jitter."
+    },
+    {
+      "name": "neon_rain",
+      "display_name": "Neon Rain",
+      "shader_file": "shaders/neon_rain.frag",
+      "description": "Cyberpunk glyph rain: bass spawns thicker drops, mid stretches trails softly, treble adds small flashes; smooth fall speed."
+    },
+    {
+      "name": "matrix",
+      "display_name": "Matrix Rain",
+      "shader_file": "shaders/matrix.frag",
+      "description": "Matrix-style code rain with layered depth, glowing glyphs, calm motion; bass brightens, mid modulates density, treble gives rare glints."
+    },
+    {
+      "name": "spectrum",
+      "display_name": "Neon Spectrum",
+      "shader_file": "shaders/spectrum.frag",
+      "description": "Neon equalizer bars with magenta/cyan glow and floor beams; bars ride the 8-band spectrum with smooth movement."
+    },
+    {
+      "name": "snow_forest",
+      "display_name": "Snow Forest",
+      "shader_file": "shaders/snow_forest.frag",
+      "background_tex": "pictures/wald.png",
+      "description": "HD forest background from wald.png with sparse falling snow crystals that sparkle on bass peaks, featuring procedural hexagonal snowflakes with subtle glow effects."
+    },
+    {
+      "name": "winter",
+      "display_name": "Winter Still",
+      "shader_file": "shaders/winter.frag",
+      "background_tex": "pictures/winter.png",
+      "description": "Static winter scene showing winter.png as the full background."
+    }
+  ],
+  "prompt_template": "Generate a GLSL fragment shader for a real-time audio visualizer. Use uniforms: u_time, u_resolution, u_rms, u_bass, u_mid, u_treble, u_bands[8]. Description: [DESCRIPTION]. Ensure 6-8 way symmetry, organic distortion, and audio reactivity."
+}

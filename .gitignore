@@ -1,0 +1,45 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+*.sqlite
+*.sqlite3
+*.db
+
+.env
+.envrc
+.venv
+venv/
+ENV/
+.env.local
+
+# Editors/OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# Build/output
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Audio/cache/output
+*.wav
+*.mp3
+*.ogg
+*.flac
+*.png
+*.jpg
+*.jpeg
+*.bmp
+*.gif
+*.tiff
+
+# Node or frontend leftovers
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

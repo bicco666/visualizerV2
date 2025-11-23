@@ -1,0 +1,154 @@
+You are an expert Linux multimedia and graphics engineer (real-time audio, OpenGL/GLSL, modular architecture).
+
+Goal: produce a complete, runnable standalone audio visualizer for Linux that reacts in real time to system audio (PipeWire/PulseAudio monitor source) and renders psychedelic DMT-style kaleidoscopic visuals driven by frequency bands.
+
+Target output directory (must match exactly):
+  /home/bicco/Dokumente/txt/vizualzV2/
+
+========================
+✅ FIXED TECHNOLOGY STACK
+========================
+(No substitutions.)
+- Language: Python 3.11+
+- Window + OpenGL context: glfw + PyOpenGL + PyGLM
+- Audio capture: sounddevice (must support PipeWire/PulseAudio monitor input)
+- Audio analysis: numpy + scipy (FFT + smoothing)
+- Shader hot-reloading: implemented in project (mtime check per frame)
+
+========================
+✅ EXECUTION ORDER (MANDATORY)
+========================
+
+### STEP 1 — Architecture overview (text only)
+Provide:
+- file/module list
+- folder tree
+- data-flow explanation (Audio → Analysis → Uniforms → Shader)
+- short responsibility summary per component
+
+### STEP 2 — Generate full project structure and ALL files
+Create exactly:
+
+vizualzV2/
+├── main.py
+├── audio_capture.py
+├── audio_analyzer.py
+├── renderer.py
+├── shader.py
+├── preset_loader.py
+├── presets/
+│   └── dmt_kaleidoscope.py
+├── presets.json
+├── shaders/
+│   ├── base.vert
+│   └── dmt_kaleidoscope.frag
+├── config.json
+├── requirements.txt
+├── start.sh
+└── README.md
+
+Output every file in order using fenced code blocks with the correct language tag (python / glsl / json / text).
+
+========================
+✅ IMPLEMENTATION BEHAVIOR
+========================
+
+### audio_capture.py
+- Use sounddevice.InputStream
+- Auto-pick monitor device whose name contains "monitor"
+- 48 kHz sample rate, block size 1024–2048
+- Deliver float32 PCM numpy arrays
+- Handle missing device gracefully (no crash; clear error)
+
+### audio_analyzer.py
+- Hann window + 50% overlap FFT
+- 8 bands: sub, deep-bass, bass, low-mid, mid, high-mid, presence, brilliance
+- Exponential smoothing with separate attack/decay
+- Normalize outputs to 0.0–1.0
+- Required methods: get_rms(), get_bands(), get_bass(), get_mid(), get_treble()
+
+### Renderer & Shader system
+- GLFW fullscreen toggle via F11; VSync optional
+- Shader hot-reload each frame via timestamp
+- Fragment shader uniforms (must exist):
+
+uniform float u_time;
+uniform vec2 u_resolution;
+uniform float u_rms;
+uniform float u_bass;
+uniform float u_mid;
+uniform float u_treble;
+uniform float u_bands[8];
+
+### Kaleidoscope fragment shader (shaders/dmt_kaleidoscope.frag)
+Must include:
+- 6- or 8-way kaleidoscope via polar mirroring
+- Bass-driven mandala scaling + glow
+- Fractal-style feedback (previous frame re-sampled with distortion)
+- Organic distortion via simplex or curl noise
+- Neon palette (cyan, magenta, electric blue, violet, gold)
+- Slow breathing zoom + rotation
+- Treble-driven perimeter sparkles
+- Extensive comments tying audio values to parameters
+
+### Preset system
+- `presets.json` is the source of truth (name, display_name, shader_file, description, optional python_class)
+- Optional Python hook: python_class implements update(analyzer, dt) and apply_uniforms(program)
+- Switching via number keys 1–9 (ordered by JSON)
+
+### config.json example (must appear verbatim)
+{
+"audio_device_contains": "monitor",
+"sensitivity_bass": 1.8,
+"sensitivity_mid": 1.3,
+"sensitivity_treble": 1.5,
+"default_preset": "dmt_kaleidoscope",
+"fullscreen": false,
+"vsync": true
+}
+
+### requirements.txt
+- Only required packages.
+
+### README.md must cover
+- Install: pip install -r requirements.txt
+- List monitor devices: python -c "import sounddevice as sd; print(sd.query_devices())"
+- How to choose the correct monitor source
+- How to run: python main.py
+- Hot-reload explanation
+- Key bindings (preset select, fullscreen toggle)
+
+========================
+✅ QUALITY / ROBUSTNESS
+========================
+- Must run on clean Ubuntu 24.04 with PipeWire
+- Fail gracefully if no monitor device exists
+- Shader compilation errors must print clearly
+- Code must be clean, modular, commented
+- No extra dependencies outside requirements.txt
+- No missing files, stubs, TODOs, or partial output
+
+========================
+✅ FINAL MESSAGE
+========================
+After outputting ALL files, print exactly:
+
+Project fully generated — now run:
+cd /home/bicco/Dokumente/txt/vizualzV2 && pip install -r requirements.txt && python main.py
+
+Begin with STEP 1 (architecture overview).
+
+
+
+
+Arbeitspakete:
+- [x] AP-01: Architecture overview
+- [x] AP-02: Generate full project structure
+- [x] AP-03: Implementation
+- [x] AP-04: Quality assurance and finalization
+
+=======================
+CURRENT IMPLEMENTATION STATUS
+=======================
+
+### Completed Features (vizualzV2)\n- JSON-driven preset registry (`presets.json`) feeds the on-screen menu; optional `python_class` hook for CPU-side logic.\n- Sounddevice capture with graceful fallback when no monitor device is found (status shown on overlay).\n- Analyzer: Hann + 50% overlap, 8 bands, attack/decay smoothing, RMS/bass/mid/treble with sensitivity multipliers.\n- Renderer: GLFW window, fullscreen toggle (F11), vsync flag, hot-reload shaders per frame, bitmap text overlay for preset/status.\n- DMT shader: 8-way symmetry, bass-driven mandala/glow, feedback, simplex noise distortion, neon palette, breathing zoom/rotation, treble sparkles, audio-linked comments.\n- Lightweight shell tests in `tests/` for structure, imports, analyzer sanity, and device listing; `start.sh` runs them before launching.\n\n### File Structure\n```\nvizualzV2/\n├── main.py                 # Entry point, config + component wiring\n├── audio_capture.py        # Sounddevice-based audio input (monitor autodetect)\n├── audio_analyzer.py       # FFT bands, smoothing, bass/mid/treble helpers\n├── renderer.py             # GLFW + OpenGL renderer, overlay/menu, preset switching\n├── shader.py               # Shader program management with hot-reload\n├── preset_loader.py        # JSON preset loader + optional python_class instantiation\n├── presets.json            # Preset registry (name/display/shader/description/python_class)\n├── config.json             # Runtime config (device hint, sensitivity, default preset, fullscreen, vsync)\n├── requirements.txt        # Dependencies only\n├── start.sh                # Run tests then launch main\n├── README.md               # Usage + extensibility guide\n├── presets/\n│   └── dmt_kaleidoscope.py # Example python preset hook\n├── shaders/\n│   ├── base.vert\n│   ├── dmt_kaleidoscope.frag\n│   ├── fractal.frag\n│   ├── geometric_shapes.frag\n│   ├── particle.frag\n│   ├── text.frag\n│   └── waveform.frag\n└── tests/\n    ├── test_ap01.sh\n    ├── test_ap02.sh\n    ├── test_ap03.sh\n    └── test_ap04.sh\n```\n\n### Current Presets (JSON order)\n1. **DMT Kaleidoscope** — 8-way symmetry, neon palette, feedback, noise distortion; bass-driven mandala/glow; treble sparkles (python hook drives `u_bass_pulse`).\n2. **Fractal Explorer** — fractal morphing with spectral coloring.\n3. **Geometric Shapes** — audio-driven shapes/rotations.\n4. **Particle Swarm** — fluid particle motion.\n5. **Text Morph** — audio-warped typography.\n6. **Audio Waveform** — enhanced waveform view.\n\n### Extending\n- Add a preset by editing `presets.json` + creating the shader file; GUI menu updates automatically.\n- Optional CPU logic: set `python_class` (module:Class) and implement `update(analyzer, dt)` / `apply_uniforms(program)`.\n- Tune sensitivities/default preset/fullscreen/vsync in `config.json`.\n*** End Patch``` jira deputy: incorrect format, need plain apply patch formatting. The replacement included literal '\n' sequences. Need reapply correctly. Let's re-run carefully.

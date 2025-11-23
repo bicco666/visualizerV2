@@ -1,0 +1,27 @@
+# Matrix Rain Visual Theme Prompt
+
+## Visual Concept
+Create a sophisticated cyberpunk matrix rain visualization featuring cascading green glyphs that evoke the iconic digital rain aesthetic from cyberpunk culture. The scene should display multiple layers of falling characters with varying depths, creating a sense of infinite digital space. Implement depth layering through subtle parallax effects and opacity gradients, where closer layers appear brighter and more defined while distant layers fade into atmospheric haze.
+
+The glyphs should be rendered as crisp, monochromatic green characters on a black background, with refined color gradients transitioning from bright lime at the forefront to deep emerald in the background. Incorporate atmospheric effects including subtle fog particles that drift horizontally, creating depth and immersion. Add occasional glitch artifacts and scanline distortions to enhance the cyberpunk atmosphere, but keep them minimal and sophisticated to maintain visual clarity.
+
+The overall composition should balance chaos and order, with glyphs falling at varying speeds based on their layer depth, creating a mesmerizing flow that draws the viewer into a digital abyss.
+
+## Audio Modulation
+Integrate subtle audio reactivity that enhances rather than overwhelms the visual experience. Map bass frequencies to glyph spawn rate and fall speed, with stronger bass creating denser rain and faster cascades. Use mid-range frequencies to modulate glyph brightness and opacity, allowing the rain to "pulse" with the music's rhythm without becoming distracting.
+
+High-frequency treble should trigger occasional glitch effects and scanline distortions, adding dynamic visual interest during intense musical passages. Implement frequency band analysis to create harmonic layering, where different audio bands influence different depth layers of the rain. Maintain subtlety by using smooth interpolation and avoiding abrupt changes, ensuring the audio modulation feels organic and integrated rather than forced.
+
+## Technical Implementation
+Develop the shader using GLSL fragment shaders with efficient texture sampling for glyph rendering. Implement layered depth using multiple render passes or depth-based opacity calculations. Use procedural noise functions for atmospheric fog and particle effects to avoid texture dependencies.
+
+Optimize glyph rendering through instancing techniques, reusing a limited set of character textures or generating them procedurally. Implement smooth fall animations using time-based offsets with varying speeds per layer. Add subtle camera movement or perspective shifts to enhance the sense of depth and immersion.
+
+Ensure compatibility with the existing audio visualizer framework, utilizing uniforms for u_time, u_resolution, u_rms, u_bass, u_mid, u_treble, and u_bands[8]. Maintain 8-way symmetry where appropriate to align with the project's aesthetic standards.
+
+## Performance Considerations
+Prioritize frame rate stability by limiting the number of active glyphs and using efficient shader operations. Implement level-of-detail systems that reduce complexity for distant layers. Use low-precision floating point calculations where visual quality isn't compromised.
+
+Optimize texture usage by employing compressed glyph atlases and minimizing texture fetches. Implement culling for off-screen elements and use conditional rendering to skip unnecessary computations. Target 60 FPS performance on mid-range hardware while maintaining visual fidelity.
+
+Balance visual complexity with computational efficiency, ensuring the effect scales gracefully across different hardware capabilities without sacrificing the core cyberpunk aesthetic.

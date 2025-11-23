@@ -1,0 +1,6 @@
+PyOpenGL
+glfw
+sounddevice
+numpy
+scipy
+Pillow

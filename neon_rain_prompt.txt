@@ -1,0 +1,27 @@
+# Neon Rain Visual Theme Prompt
+
+## Visual Concept
+Design a vibrant cyberpunk rain visualization that captures the essence of neon-lit urban nights in a futuristic metropolis. The scene should feature cascading droplets of neon-colored rain falling through a dense urban atmosphere, leaving glowing light trails that illuminate the surrounding digital haze. Implement dynamic lighting effects with volumetric fog that responds to the rain's impact, creating pools of colored light on invisible surfaces below.
+
+The rain should consist of elongated droplets in electric blues, pinks, and purples, with each drop leaving a trailing streak of light that fades gradually. Incorporate urban atmospheric elements such as holographic billboards, circuit-like reflections in puddles, and distant skyscraper silhouettes rendered as glowing wireframes. Add subtle particle effects for mist and steam rising from the "streets," enhancing the immersive cyberpunk environment.
+
+Balance the composition with varying drop sizes and speeds, creating depth through layered precipitation where foreground rain appears more defined and brightly lit, while background elements blur into the neon haze. Include occasional lightning-like energy discharges that arc between raindrops during intense moments.
+
+## Audio Modulation
+Integrate nuanced audio reactivity that synchronizes the rain's behavior with musical dynamics. Map bass frequencies to rain intensity and droplet size, with powerful bass creating heavier downpours and larger, more impactful drops. Use mid-range frequencies to control trail length and color saturation, allowing the neon glow to intensify and shift hues in harmony with melodic elements.
+
+Treble frequencies should trigger sparkling effects and energy arcs between drops, adding visual punctuation to high-frequency audio peaks. Implement spectral analysis to create harmonic color mapping, where different frequency bands influence specific neon colors (low frequencies for deep blues, mid for vibrant pinks, high for electric purples). Maintain subtlety through smooth transitions and adaptive sensitivity, ensuring the audio modulation enhances the atmospheric mood without dominating the visual flow.
+
+## Technical Implementation
+Implement the shader using advanced GLSL techniques for particle systems and volumetric lighting. Use procedural generation for rain droplets and trails, employing noise functions for natural variation in drop paths and sizes. Implement light trail rendering through temporal accumulation and decay calculations to create persistent glowing effects.
+
+Develop atmospheric fog using ray marching or layered transparency techniques, with dynamic lighting calculations for realistic illumination of the urban environment. Optimize rendering through efficient particle culling and LOD systems for distant elements. Utilize the existing audio framework's uniforms (u_time, u_resolution, u_rms, u_bass, u_mid, u_treble, u_bands[8]) for seamless integration.
+
+Incorporate symmetry considerations where appropriate, potentially using 4-way or 8-way symmetry for certain atmospheric elements to maintain consistency with the project's design language. Ensure modularity for easy parameter adjustment and real-time performance tuning.
+
+## Performance Considerations
+Focus on maintaining high frame rates through optimized particle management and efficient shader operations. Implement dynamic particle counts that scale with hardware capabilities, reducing density on lower-end systems while preserving visual impact. Use instanced rendering for rain droplets and employ texture atlases for varied drop appearances.
+
+Minimize computational overhead by caching calculations where possible and using low-precision math for non-critical visual elements. Implement frustum culling for off-screen particles and level-of-detail systems for atmospheric effects. Target consistent 60 FPS performance across a range of hardware, with graceful degradation features that maintain the core neon aesthetic even under performance constraints.
+
+Balance visual sophistication with computational efficiency, ensuring the effect remains engaging and smooth across different system specifications.
